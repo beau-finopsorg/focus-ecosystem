@@ -9,7 +9,7 @@ One index of everything around the FinOps Open Cost and Usage Specification (FOC
 
 FOCUS is an open specification that defines how technology billing data generators produce consistent cost and usage datasets. This repo links to that work. It does not host or modify the specification. It also hosts two unofficial community landscape pages on GitHub Pages at https://beau-finopsorg.github.io/focus-ecosystem/.
 
-Latest spec release: **v1.4**. In progress: **v1.5**. Registry last verified: **{{VERIFIED}}**.
+Latest spec release: **v1.5**. Registry last verified: **{{VERIFIED}}**.
 
 ## Start here
 
