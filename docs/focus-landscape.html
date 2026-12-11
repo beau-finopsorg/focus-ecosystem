@@ -4,244 +4,181 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>FOCUS Ecosystem Landscape (unofficial)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c5f24a'/%3E%3Crect x='6' y='6' width='3' height='12' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='10.5' y='9' width='3' height='9' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='15' y='12' width='3' height='6' rx='1.5' fill='%230a0a0b'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('bf-js')</script>
+<link rel="stylesheet" href="design/bf.css">
+<script src="design/bf.js" defer></script>
+
 <style>
-  :root {
-    --purple: #bd3bfd;
-    --purple-tint: #f3e8ff;
-    --green: #1fa382;
-    --dark: #2B3F50;
-    --text: rgba(0,0,0,.92);
-    --text-2: rgba(0,0,0,.72);
-    --text-3: rgba(0,0,0,.56);
-    --bd-1: rgba(0,0,0,.08);
-    --bd-2: rgba(0,0,0,.12);
-    --bd-3: rgba(0,0,0,.24);
-    --tint: rgba(0,0,0,.02);
-    --panel: #f9fafa;
-    --card-shadow: 0 1px 3px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.06);
-    --tile: 58px;     /* controlled by zoom slider */
-    --gap: 6px;
-  }
+  /* Page-specific: the landscape board. Chrome, controls, and tokens come from design/bf.css.
+     Palette: adopter = ok, certified = ink with signal, links and accents = accent-fg. */
+  :root { --tile: 58px; --gap: 6px; }
 
-  * { box-sizing: border-box; }
-  html { font-size: 16px; }
-  body {
-    margin: 0; font-family: "IBM Plex Sans", sans-serif; color: var(--text);
-    background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased;
-  }
+  .lhead { padding: clamp(36px, 6vw, 64px) 0 clamp(28px, 4vw, 44px); }
+  .lhead .bf-h2 { margin: 0; }
+  .lhead .bf-lede { max-width: 62ch; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+  .lhead .bf-lede + .bf-lede { margin-top: .75rem; }
 
-  /* ---------- Unofficial banner, site nav ---------- */
-  .unofficial-banner { background: #fff8e8; border-bottom: 1px solid #e6d19a; color: var(--dark); font-size: .85rem; line-height: 1.5; }
-  .unofficial-banner p { max-width: 1440px; margin: 0 auto; padding: .65rem 1.25rem; }
-  .sitenav { border-bottom: 1px solid var(--bd-2); font-size: .85rem; background: #fff; }
-  .sitenav ul { list-style: none; max-width: 1440px; margin: 0 auto; padding: .5rem 1.25rem; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
-  .sitenav a { color: var(--dark); text-decoration: none; font-weight: 500; }
-  .sitenav a:hover { color: var(--purple); text-decoration: underline; }
-  .sitenav a[aria-current="page"] { color: var(--purple); font-weight: 600; }
-  .sitenav .home { font-weight: 700; }
+  .bf-tool { min-height: 0; }
+  .lbar { position: sticky; top: var(--bf-nav-h); z-index: var(--bf-z-sticky); align-items: center; }
+  .lbar .bf-input { width: min(320px, 100%); }
+  .lbar .bf-seg button { display: inline-flex; align-items: center; gap: 6px; }
+  .lbar .bf-seg svg { width: 13px; height: 13px; }
+  .lbar .bf-switch { min-height: 36px; font-size: .875rem; }
+  .zoom { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: .875rem; color: var(--bf-fg-2); }
+  .zoom input[type=range] { width: 110px; }
+  .counts { font-size: .875rem; color: var(--bf-fg-2); white-space: nowrap; align-self: center; }
+  .counts b { color: var(--bf-fg); font-weight: 700; font-variant-numeric: tabular-nums; }
 
-  /* ---------- Header ---------- */
-  header { background: var(--dark); color: #fff; padding: 1.5rem 1.25rem 1.35rem; border-bottom: 4px solid var(--purple); }
-  .header-inner { max-width: 1440px; margin: 0 auto; }
-  .brandrow { display: flex; align-items: center; gap: .8rem; margin-bottom: .7rem; }
-  .brandrow .wordmark { font-weight: 700; font-size: 1.2rem; letter-spacing: .02em; }
-  .brandrow .divider { width: 1px; height: 22px; background: rgba(255,255,255,.28); }
-  .brandrow .kicker { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); font-weight: 600; }
-  header h1 { font-size: 1.65rem; font-weight: 700; margin: 0 0 .35rem; letter-spacing: -.01em; }
-  header p.lede { font-size: .9rem; color: rgba(255,255,255,.82); max-width: 820px; margin: 0 0 .4rem; }
-  header p.lede:last-child { margin-bottom: 0; }
-  header p.lede a { color: #fff; }
+  #board { max-width: 1440px; width: 100%; margin: 0 auto; }
 
-  /* ---------- Sticky control bar ---------- */
-  .bar { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--bd-2); }
-  .bar-inner { max-width: 1440px; margin: 0 auto; padding: .6rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+  .group { margin-bottom: 1.75rem; }
+  .group-head { display: flex; align-items: center; gap: .55rem; margin: 0 0 .75rem; }
+  .group-head h2 { font-size: 1.125rem; font-weight: 700; letter-spacing: -.02em; margin: 0; color: var(--bf-fg); }
+  .group-accent { width: 6px; height: 20px; border-radius: 3px; background: var(--bf-accent-fg); }
+  .lane-role { font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 980px; background: var(--bf-neutral-bg); color: var(--bf-neutral-fg); }
 
-  .search { position: relative; flex: 1 1 200px; min-width: 160px; max-width: 320px; }
-  .search input { width: 100%; padding: .42rem .7rem .42rem 2rem; border: 1px solid var(--bd-2); border-radius: 8px; font: inherit; font-size: .85rem; outline: none; }
-  .search input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-tint); }
-  .search svg { position: absolute; left: .6rem; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; opacity: .45; }
+  .info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--bf-fg-2); color: var(--bf-fg-2); font: 700 10px/1 var(--bf-mono); cursor: help; flex: none; }
+  /* Tooltips are bf-tooltip inside bf-tip triggers; bf.css shows, hides, and pins them on phones.
+     The page sets placement only. */
+  .info > .bf-tooltip { top: calc(100% + 8px); bottom: auto; left: 0; translate: none; width: 300px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  /* Category info icons sit at the card's right edge, so their tips open leftward. */
+  .cat-head .info > .bf-tooltip { left: auto; right: 0; }
 
-  /* segmented view switch */
-  .seg { display: inline-flex; border: 1px solid var(--bd-2); border-radius: 8px; overflow: hidden; }
-  .seg button { font: inherit; font-size: .8rem; font-weight: 500; padding: .4rem .7rem; border: 0; background: #fff; color: var(--text-2); cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; }
-  .seg button + button { border-left: 1px solid var(--bd-2); }
-  .seg button.active { background: var(--purple); color: #fff; }
-  .seg button svg { width: 13px; height: 13px; }
-
-  /* zoom */
-  .zoom { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--text-3); }
-  .zoom input[type=range] { width: 110px; accent-color: var(--purple); }
-
-  .toggle { display: inline-flex; align-items: center; gap: .5rem; cursor: pointer; user-select: none; font-size: .82rem; color: var(--text-2); }
-  .toggle input { position: absolute; opacity: 0; pointer-events: none; }
-  .switch { width: 34px; height: 20px; border-radius: 999px; background: var(--bd-3); position: relative; transition: background .18s; }
-  .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .18s; }
-  .toggle input:checked + .switch { background: var(--purple); }
-  .toggle input:checked + .switch::after { transform: translateX(14px); }
-
-  .spacer { flex: 1; }
-  .counts { font-size: .8rem; color: var(--text-3); white-space: nowrap; }
-  .counts b { color: var(--dark); font-weight: 700; }
-
-  /* ---------- Board ---------- */
-  main { max-width: 1440px; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
-
-  .group { margin-bottom: 1.5rem; }
-  .group-head { display: flex; align-items: center; gap: .55rem; margin: 0 0 .7rem; }
-  .group-head h2 { font-size: 1.05rem; font-weight: 700; margin: 0; color: var(--dark); }
-  .group-accent { width: 6px; height: 20px; border-radius: 3px; background: var(--purple); }
-  .role-pill { font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 999px; background: var(--purple-tint); color: var(--purple); }
-
-  /* info hover */
-  .info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; border-radius: 50%; border: 1px solid var(--bd-3); color: var(--text-3); font-size: 10px; font-weight: 700; cursor: help; font-family: "IBM Plex Mono", monospace; flex: none; }
-  .info .tip { position: absolute; top: 145%; left: 0; z-index: 60; width: 300px; max-width: 78vw; background: var(--dark); color: #fff; font-weight: 400; font-size: .8rem; line-height: 1.5; padding: .65rem .8rem; border-radius: 8px; box-shadow: 0 6px 22px rgba(0,0,0,.25); opacity: 0; visibility: hidden; transform: translateY(-4px); transition: all .15s; text-align: left; letter-spacing: 0; text-transform: none; }
-  .info .tip::before { content: ""; position: absolute; bottom: 100%; left: 6px; border: 6px solid transparent; border-bottom-color: var(--dark); }
-  .info:hover .tip, .info:focus .tip { opacity: 1; visibility: visible; transform: translateY(0); }
-
-  /* category card */
   .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(180px, calc(var(--tile) * 3.4), 360px), 1fr)); gap: .8rem; align-items: start; }
-  .cat { border: 1px solid var(--bd-2); border-radius: 8px; background: var(--tint); box-shadow: var(--card-shadow); overflow: hidden; }
-  .cat-head { display: flex; align-items: center; gap: .45rem; padding: .5rem .65rem; background: #fff; border-bottom: 1px solid var(--bd-1); }
-  .cat-head h3 { font-size: .82rem; font-weight: 600; margin: 0; color: var(--text); flex: 1; }
-  .cat-head .count { font-size: .68rem; color: var(--text-3); font-family: "IBM Plex Mono", monospace; }
+  .cat { border-radius: var(--bf-r-sm); background: var(--bf-code-bg); box-shadow: inset 0 0 0 1px var(--bf-line); overflow: hidden; }
+  .cat-head { display: flex; align-items: center; gap: .45rem; padding: .55rem .7rem; background: var(--bf-card); border-bottom: 1px solid var(--bf-line); }
+  .cat-head h3 { font-size: .8125rem; font-weight: 600; margin: 0; color: var(--bf-fg); flex: 1; }
+  .cat-head .count { font: .6875rem var(--bf-mono); color: var(--bf-fg-2); }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr)); gap: var(--gap); padding: var(--gap); }
 
-  /* name tile */
-  .tile { position: relative; aspect-ratio: 1 / 1; background: #fff; border: 1px solid var(--bd-1); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; transition: transform .12s, box-shadow .12s, border-color .12s; }
-  .tile:hover { transform: translateY(-2px); box-shadow: var(--card-shadow); border-color: var(--bd-3); z-index: 5; }
-  .tile .name { font-size: .62rem; font-weight: 600; text-align: center; color: var(--text-2); line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; padding: 0 2px; }
-  .tile .nametip { position: absolute; bottom: 108%; left: 50%; transform: translateX(-50%) translateY(4px); background: var(--dark); color: #fff; font-size: .72rem; white-space: nowrap; padding: .3rem .5rem; border-radius: 6px; opacity: 0; visibility: hidden; transition: all .12s; pointer-events: none; z-index: 20; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+  .tile { position: relative; aspect-ratio: 1 / 1; background: var(--bf-card); box-shadow: inset 0 0 0 1px var(--bf-line); border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; transition: transform .12s, box-shadow .12s; }
+  .tile:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--bf-fg-2), 0 8px 20px -12px rgba(0,0,0,.35); z-index: calc(var(--bf-z-sticky) - 1); }
+  .tile .name { font-size: .625rem; font-weight: 600; text-align: center; color: var(--bf-fg); line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; padding: 0 2px; }
+  .tile > .bf-tooltip { white-space: nowrap; font-size: .75rem; padding: .35rem .55rem; }
   .tile .nametip b { display: block; font-weight: 600; }
-  .tile .nametip em { font-style: normal; color: var(--purple); font-size: .66rem; }
-  .tile:hover .nametip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .tile .nametip em { font-style: normal; color: var(--bf-signal); font-size: .6875rem; }
+  .tile .nametip i { display: block; font-style: normal; color: var(--bf-snow-2); font-size: .6875rem; }
 
-  /* ---- two-tier status: adopters full-strength, tracking muted ---- */
-  .tier-head { display: flex; align-items: center; gap: .4rem; padding: .45rem .65rem .1rem; font-size: .6rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
-  .tier-head.is-adopter { color: var(--green); }
-  .tier-head.is-tracking { color: var(--text-3); border-top: 1px dashed var(--bd-2); margin-top: .35rem; padding-top: .5rem; }
-  .tier-head .tier-n { font-family: "IBM Plex Mono", monospace; font-weight: 500; letter-spacing: 0; opacity: .75; }
-  .tile.adopter { border-color: var(--green); }
-  .tile.tracking { border-style: dashed; background: var(--tint); }
-  .tile.tracking .name { color: var(--text-3); }
-  /* version badge doubles as the certified mark */
-  .tile .vchip { position: absolute; top: -6px; right: -6px; height: 15px; min-width: 15px; padding: 0 3px; border-radius: 999px; background: var(--green); color: #fff; font-size: 7.5px; font-weight: 700; letter-spacing: .02em; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; }
-  .tile .vchip.certified { background: var(--purple); font-size: 9px; padding: 0; width: 15px; }
-  .tile .nametip i { display: block; font-style: normal; color: rgba(255,255,255,.6); font-size: .64rem; }
+  /* Two tiers: adopters full strength, tracking muted. */
+  .tier-head { display: flex; align-items: center; gap: .4rem; padding: .5rem .7rem .15rem; font-size: .625rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .tier-head.is-adopter { color: var(--bf-ok-fg); }
+  .tier-head.is-tracking { color: var(--bf-fg-2); border-top: 1px dashed var(--bf-line); margin-top: .35rem; padding-top: .55rem; }
+  .tier-head .tier-n { font-family: var(--bf-mono); font-weight: 500; letter-spacing: 0; }
+  .tile.adopter { box-shadow: inset 0 0 0 1.5px var(--bf-ok-fg); }
+  .tile.tracking { background: transparent; box-shadow: none; border: 1px dashed var(--bf-fg-2); }
+  .tile.tracking .name { color: var(--bf-fg-2); }
+  /* The version badge doubles as the certified mark. */
+  .tile .vchip { position: absolute; top: -6px; right: -6px; height: 16px; min-width: 16px; padding: 0 4px; border-radius: 980px; background: var(--bf-ok-fg); color: #fff; font-size: 8px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 2px var(--bf-bg); }
+  .tile .vchip.certified { background: var(--bf-ink); color: var(--bf-signal); font-size: 9px; padding: 0; width: 16px; }
 
-  /* tiles that link to a published gap analysis */
   a.tile { text-decoration: none; color: inherit; cursor: pointer; }
-  .tile.haslink .linkdot { position: absolute; bottom: 3px; right: 4px; font-size: 9px; line-height: 1; color: var(--purple); font-weight: 700; opacity: .6; }
-  .tile.haslink:hover { border-color: var(--purple); }
-  .tile.haslink:hover .linkdot { opacity: 1; }
+  .tile.haslink .linkdot { position: absolute; bottom: 3px; right: 5px; font-size: 9px; line-height: 1; color: var(--bf-accent-fg); font-weight: 700; }
+  .tile.haslink:hover { box-shadow: inset 0 0 0 1.5px var(--bf-accent-fg), 0 8px 20px -12px rgba(0,0,0,.35); }
 
-  /* ---- Card view: bigger tiles + persistent names, no hover tip needed ---- */
+  /* Card view: bigger tiles and persistent names. */
   body[data-view="card"] { --tile: 96px; }
   body[data-view="card"] .tile { padding: 10px 8px 6px; }
-  body[data-view="card"] .tile .name { font-size: .72rem; }
+  body[data-view="card"] .tile .name { font-size: .75rem; }
   body[data-view="card"] .tile .nametip { display: none; }
   body[data-view="card"] .tiles { gap: 10px; padding: 10px; }
 
-  /* ---- Swimlane view: macro groups become horizontal flow lanes ---- */
-  body[data-view="swimlane"] .group { display: grid; grid-template-columns: 132px 1fr; gap: 0; margin-bottom: .9rem; border: 1px solid var(--bd-2); border-radius: 10px; overflow: hidden; box-shadow: var(--card-shadow); }
-  body[data-view="swimlane"] .group-head { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .4rem; margin: 0; padding: .9rem .8rem; background: var(--dark); color: #fff; }
-  body[data-view="swimlane"] .group-head h2 { color: #fff; font-size: .95rem; }
+  /* Flow view: macro groups become horizontal lanes. */
+  body[data-view="swimlane"] .group { display: grid; grid-template-columns: 140px 1fr; margin-bottom: .9rem; border-radius: var(--bf-r-sm); box-shadow: inset 0 0 0 1px var(--bf-line); overflow: hidden; }
+  body[data-view="swimlane"] .group-head { flex-direction: column; align-items: flex-start; justify-content: center; gap: .45rem; margin: 0; padding: .9rem .8rem; background: var(--bf-night); }
+  body[data-view="swimlane"] .group-head h2 { color: var(--bf-snow); font-size: .9375rem; }
   body[data-view="swimlane"] .group-accent { display: none; }
-  body[data-view="swimlane"] .group-head .info { border-color: rgba(255,255,255,.4); color: rgba(255,255,255,.8); }
-  body[data-view="swimlane"] .lane-role { font-size: .62rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--purple); background: rgba(255,255,255,.12); padding: .2rem .45rem; border-radius: 999px; }
-  body[data-view="swimlane"] .cats { display: flex; flex-wrap: wrap; gap: 0; background: var(--tint); }
-  body[data-view="swimlane"] .cat { border: 0; border-right: 1px dashed var(--bd-2); border-radius: 0; background: transparent; box-shadow: none; flex: 1 1 220px; }
-  body[data-view="swimlane"] .cat-head { background: transparent; border-bottom: 1px solid var(--bd-1); }
+  body[data-view="swimlane"] .group-head .info { box-shadow: inset 0 0 0 1px var(--bf-snow-2); color: var(--bf-snow-2); }
+  body[data-view="swimlane"] .lane-role { color: var(--bf-signal); background: rgba(255,255,255,.1); }
+  body[data-view="swimlane"] .cats { display: flex; flex-wrap: wrap; gap: 0; background: var(--bf-code-bg); }
+  body[data-view="swimlane"] .cat { box-shadow: none; border-right: 1px dashed var(--bf-line); border-radius: 0; background: transparent; flex: 1 1 220px; }
+  body[data-view="swimlane"] .cat-head { background: transparent; }
 
   .hidden { display: none !important; }
+  .lnote { padding: 0 var(--bf-gutter) clamp(40px, 6vw, 64px); }
+  .lnote .bf-callout { max-width: 1440px; margin: 0 auto; }
+  .lnote .bf-callout p { font-size: .875rem; }
 
-  /* ---------- Footer ---------- */
-  footer { background: var(--panel); border-top: 1px solid var(--bd-1); padding: 1.5rem 1.25rem; font-size: .8rem; color: var(--text-3); }
-  .footer-inner { max-width: 1440px; margin: 0 auto; }
-  footer a { color: var(--purple); text-decoration: none; }
-  footer a:hover { text-decoration: underline; }
-  .disclaimer { background: var(--purple-tint); border-radius: 8px; padding: .65rem .85rem; color: var(--dark); margin-bottom: .9rem; line-height: 1.5; }
-
-  @media (max-width: 1023px) {
-    body[data-view="swimlane"] .group { grid-template-columns: 110px 1fr; }
-  }
+  @media (max-width: 1023px) { body[data-view="swimlane"] .group { grid-template-columns: 112px 1fr; } }
+  /* A transform would make the phone-pinned tooltip tile-relative, so no hover lift on phones. */
+  @media (max-width: 560px) { .tile:hover { transform: none; } }
   @media (max-width: 767px) {
-    html { font-size: 12px; }
-    .bar-inner { gap: .5rem .7rem; }
     .zoom { display: none; }
+    .lbar { position: static; }
+    .counts { white-space: normal; }
     body[data-view="swimlane"] .group { grid-template-columns: 1fr; }
-    body[data-view="swimlane"] .group-head { flex-direction: row; }
+    body[data-view="swimlane"] .group-head { flex-direction: row; flex-wrap: wrap; align-items: center; }
   }
 </style>
 </head>
 <body data-view="card">
-<aside class="unofficial-banner" aria-label="Unofficial notice">
-  <p><strong>Unofficial community project</strong> by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. Adoption tags and linked gap analyses are a reading of public documentation, not a certification result. Official certification, where it exists, is labeled separately as FinOps Certified FOCUS Conformant.</p>
-</aside>
-<nav class="sitenav" aria-label="Site">
-  <ul>
-    <li><a class="home" href="index.html">FOCUS ecosystem</a></li>
-    <li><a href="focus-landscape.html" aria-current="page">Landscape</a></li>
-    <li><a href="FOCUS-Readiness-Landscape.html">Readiness landscape</a></li>
-    <li><a href="https://github.com/beau-finopsorg/focus-ecosystem">GitHub repo</a></li>
-  </ul>
-</nav>
+<a class="bf-skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="header-inner">
-    <div class="brandrow">
-      <span class="wordmark">FOCUS</span>
-      <span class="divider"></span>
-      <span class="kicker">Ecosystem Landscape</span>
-    </div>
-    <h1>The FOCUS Ecosystem</h1>
-    <p class="lede">The FinOps Open Cost and Usage Specification (FOCUS) normalizes billing datasets across AI, cloud, SaaS, data center, and other technology vendors. This landscape maps the data <strong>generators</strong> who produce FOCUS data and the <strong>consumers</strong> who put it to work.</p>
-    <p class="lede">Adoption data retrieved <strong>2026-09-08</strong>. The official adopter lists live on <a href="https://focus.finops.org" target="_blank" rel="noopener">focus.finops.org</a> and may have changed since that date.</p>
-  </div>
+<aside class="bf-notice" role="note" aria-label="Unofficial project notice">
+  <b>Unofficial community project.</b> A personal and community project by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. Adoption tags and linked gap analyses are a reading of public documentation, not a certification result. Official certification, where it exists, is labeled separately as FinOps Certified FOCUS Conformant. <a href="https://github.com/beau-finopsorg/focus-ecosystem/blob/main/DISCLAIMER.md">Disclaimer</a>
+</aside>
+
+<header class="bf-nav bf-nav--compact">
+  <nav class="bf-wrap bf-nav__in" aria-label="Main">
+    <a class="bf-wordmark" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/><rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/><rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/><rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>
+      <span class="bf-wordmark__name">focus-ecosystem</span> <span>unofficial</span>
+    </a>
+    <span class="bf-nav__title">Ecosystem landscape</span>
+    <ul class="bf-nav__links">
+      <li class="bf-keep"><a href="focus-landscape.html" aria-current="page">Landscape</a></li>
+      <li><a href="FOCUS-Readiness-Landscape.html">Readiness landscape</a></li>
+      <li class="bf-keep"><a href="https://github.com/beau-finopsorg/focus-ecosystem">GitHub</a></li>
+    </ul>
+  </nav>
 </header>
 
-<div class="bar">
-  <div class="bar-inner">
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="search" type="search" placeholder="Search organizations…" autocomplete="off" aria-label="Search organizations" />
-    </div>
+<section class="bf-dark lhead" aria-labelledby="page-title">
+  <div class="bf-wrap">
+    <span class="bf-eyebrow">Ecosystem landscape</span>
+    <h1 class="bf-h2" id="page-title">The FOCUS Ecosystem</h1>
+    <p class="bf-lede">The FinOps Open Cost and Usage Specification (FOCUS) normalizes billing datasets across AI, cloud, SaaS, data center, and other technology vendors. This landscape maps the data <strong>generators</strong> who produce FOCUS data and the <strong>consumers</strong> who put it to work.</p>
+    <p class="bf-lede">Adoption data retrieved <strong>2026-09-08</strong>. The official adopter lists live on <a href="https://focus.finops.org">focus.finops.org</a> and may have changed since that date.</p>
+  </div>
+</section>
 
-    <div class="seg" id="viewSeg" role="group" aria-label="View mode">
-      <button data-view="grid" title="Compact grid">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Grid</button>
-      <button data-view="card" class="active" title="Names with room to read">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="8" height="10" rx="1"/><rect x="13" y="4" width="8" height="10" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>Card</button>
-      <button data-view="swimlane" title="Data-flow lanes">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>Flow</button>
-    </div>
-
-    <label class="toggle">
-      <input type="checkbox" id="adoptersOnly" />
-      <span class="switch"></span>
-      <span>Adopters only</span>
+<main id="main" class="bf-light bf-tool">
+  <div class="bf-toolbar lbar" role="toolbar" aria-label="Filters and view">
+    <label class="bf-field"><span>Search</span>
+      <input class="bf-input" id="search" type="search" placeholder="Search organizations" autocomplete="off">
     </label>
 
-    <div class="zoom">
-      <span>−</span>
-      <input id="zoom" type="range" min="44" max="104" step="2" value="58" aria-label="Zoom" />
-      <span>+</span>
+    <div class="bf-field"><span id="view-l">View</span>
+      <div class="bf-seg" id="viewSeg" role="group" aria-labelledby="view-l">
+        <button type="button" data-view="grid" aria-pressed="false" title="Compact grid">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Grid</button>
+        <button type="button" data-view="card" aria-pressed="true" class="active" title="Names with room to read">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="8" height="10" rx="1"/><rect x="13" y="4" width="8" height="10" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>Card</button>
+        <button type="button" data-view="swimlane" aria-pressed="false" title="Data-flow lanes">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>Flow</button>
+      </div>
     </div>
 
-    <div class="spacer"></div>
-    <div class="counts"><b id="cVis">0</b> shown · <b id="cVer">0</b> adopters · <b id="cCert">0</b> certified</div>
+    <label class="bf-switch"><input type="checkbox" role="switch" id="adoptersOnly"><span>Adopters only</span></label>
+
+    <label class="zoom"><span aria-hidden="true">−</span>
+      <input id="zoom" type="range" min="44" max="104" step="2" value="58" aria-label="Zoom">
+      <span aria-hidden="true">+</span>
+    </label>
+
+    <span class="bf-toolbar__spacer"></span>
+    <div class="counts" aria-live="polite"><b id="cVis">0</b> shown · <b id="cVer">0</b> adopters · <b id="cCert">0</b> certified</div>
   </div>
-</div>
 
-<main id="board"></main>
+  <div id="board" class="bf-tool__main"><noscript><p>The landscape board is drawn with JavaScript. Turn it on to see the organizations, or browse the <a href="https://github.com/beau-finopsorg/focus-ecosystem">registry on GitHub</a>.</p></noscript></div>
+</main>
 
-<footer class="unofficial-footer">
-  <div class="footer-inner">
-    <div class="disclaimer">
-      <strong>Adoption status is sourced; category placement is editorial.</strong>
-      An <b>Adopters</b> badge means focus.finops.org listed that organization as having adopted FOCUS on the retrieval date, and the version shown is the latest version that page stated. Sources:
+<div class="bf-light lnote">
+  <div class="bf-callout bf-callout--note">
+    <div class="bf-callout__body">
+      <b class="bf-callout__title">Adoption status is sourced; category placement is editorial.</b>
+      <p>An <b>Adopters</b> badge means focus.finops.org listed that organization as having adopted FOCUS on the retrieval date, and the version shown is the latest version that page stated. Sources:
       <a href="https://focus.finops.org/get-started/" target="_blank" rel="noopener">get-started</a> (17 providers, with the conformance table),
       <a href="https://focus.finops.org/adoption/finops-vendors/" target="_blank" rel="noopener">adoption/finops-vendors</a> (24 tooling vendors, no versions published), and
       <a href="https://focus.finops.org/adoption/saas-vendors/" target="_blank" rel="noopener">adoption/saas-vendors</a>. A &check; marks the two organizations with a published FinOps Certified FOCUS Conformant certificate: <b>AWS</b> and <b>Nebius</b>.
@@ -249,9 +186,20 @@
       Category placement and the tracking tier itself are editorial judgment, not the Foundation&rsquo;s.
       Status retrieved <b>2026-09-08</b>. The official lists on focus.finops.org may have changed since then.
       Tiles marked &#8599; link to an unofficial community gap analysis based on public documentation; see the
-      <a href="https://beau-finopsorg.github.io/focus-gap-analyses/" target="_blank" rel="noopener">readiness scorecard</a> for current ratings.
+      <a href="https://beau-finopsorg.github.io/focus-gap-analyses/" target="_blank" rel="noopener">readiness scorecard</a> for current ratings.</p>
     </div>
-    <p>Unofficial community project by Beau Nelford. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names and marks belong to their owners. The specification is published at <a href="https://focus.finops.org">focus.finops.org</a>. Corrections are welcome by <a href="https://github.com/beau-finopsorg/focus-ecosystem/issues">issue</a> or <a href="https://github.com/beau-finopsorg/focus-ecosystem/pulls">pull request</a>.</p>
+  </div>
+</div>
+
+<footer class="bf-footer">
+  <div class="bf-wrap">
+    <p>Unofficial community project by Beau Nelford, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. The published specification at <a href="https://focus.finops.org">focus.finops.org</a> is authoritative.</p>
+    <p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names and marks belong to their owners. Corrections are welcome by <a href="https://github.com/beau-finopsorg/focus-ecosystem/issues">issue</a> or <a href="https://github.com/beau-finopsorg/focus-ecosystem/pulls">pull request</a>.</p>
+    <div class="bf-footer__row">
+      <a href="https://github.com/beau-finopsorg/focus-ecosystem">Source and issues</a>
+      <a href="https://github.com/beau-finopsorg/focus-ecosystem/blob/main/DISCLAIMER.md">Disclaimer</a>
+      <a href="https://focus.finops.org/feedback/">Specification feedback</a>
+    </div>
   </div>
 </footer>
 
@@ -486,15 +434,15 @@ function tile(item) {
     : "";
   const stem = GAP[item.n];
   const body = `${badge}<span class="name">${item.n}</span>`;
-  const tip = `<span class="nametip"><b>${item.n}</b><em>${statusLine(item)}</em>${
+  const tip = `<span class="nametip bf-tooltip" role="tooltip"><b>${item.n}</b><em>${statusLine(item)}</em>${
     stem ? `<i>View community gap analysis ↗</i>` : ""}</span>`;
   const data = `data-adopter="${ad}" data-cert="${!!item.c}" data-name="${item.n.toLowerCase()}"`;
   if (stem) {
-    return `<a class="tile haslink${cls}" href="${gapHref(stem)}" target="_blank" rel="noopener" ${data}>
+    return `<a class="tile bf-tip haslink${cls}" href="${gapHref(stem)}" target="_blank" rel="noopener" ${data}>
     ${body}<span class="linkdot" aria-hidden="true">↗</span>${tip}
   </a>`;
   }
-  return `<div class="tile${cls}" ${data}>${body}${tip}</div>`;
+  return `<div class="tile bf-tip${cls}" ${data}>${body}${tip}</div>`;
 }
 
 /* Version order for the adopter tier: newest spec first, then certified, then name. */
@@ -518,7 +466,7 @@ function render() {
         <div class="cat-head">
           <h3>${c.name}</h3>
           <span class="count">${ad.length}/${c.items.length}</span>
-          <span class="info" tabindex="0">i<span class="tip">${c.tip}</span></span>
+          <span class="info bf-tip" tabindex="0">i<span class="tip bf-tooltip" role="tooltip">${c.tip}</span></span>
         </div>
         ${tier("Adopters", ad, "is-adopter")}
         ${tier("Tracking: not listed as adopting FOCUS", tr, "is-tracking")}
@@ -529,7 +477,7 @@ function render() {
         <span class="group-accent"></span>
         <h2>${g.group}</h2>
         <span class="lane-role">${g.role}</span>
-        <span class="info" tabindex="0">i<span class="tip">${g.tip}</span></span>
+        <span class="info bf-tip" tabindex="0">i<span class="tip bf-tooltip" role="tooltip">${g.tip}</span></span>
       </div>
       <div class="cats">${cats}</div>
     </section>`;
@@ -580,7 +528,7 @@ document.getElementById("adoptersOnly").addEventListener("change", applyFilter);
 document.getElementById("viewSeg").addEventListener("click", e => {
   const btn = e.target.closest("button"); if (!btn) return;
   document.body.dataset.view = btn.dataset.view;
-  document.querySelectorAll("#viewSeg button").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll("#viewSeg button").forEach(b => { b.classList.toggle("active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
 });
 
 /* ---- zoom ---- */
@@ -588,6 +536,21 @@ const zoom = document.getElementById("zoom");
 zoom.addEventListener("input", () => {
   document.documentElement.style.setProperty("--tile", zoom.value + "px");
 });
+
+/* ---- tooltip placement ---- */
+/* bf.css shows and hides the tips (and pins them on phones); the page keeps an
+   open tip inside the viewport by nudging it sideways. */
+function nudgeTip(e) {
+  const trig = e.target.closest && e.target.closest(".bf-tip"); if (!trig) return;
+  const tip = trig.querySelector(":scope > .bf-tooltip"); if (!tip) return;
+  tip.style.marginLeft = "";
+  if (matchMedia("(max-width: 560px)").matches) return;
+  const r = tip.getBoundingClientRect(), vw = document.documentElement.clientWidth, m = 8;
+  const shift = r.left < m ? m - r.left : r.right > vw - m ? (vw - m) - r.right : 0;
+  if (shift) tip.style.marginLeft = shift + "px";
+}
+document.getElementById("board").addEventListener("mouseover", nudgeTip);
+document.getElementById("board").addEventListener("focusin", nudgeTip);
 
 updateCounts();
 </script>
