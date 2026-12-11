@@ -9,7 +9,7 @@ One index of everything around the FinOps Open Cost and Usage Specification (FOC
 
 FOCUS is an open specification that defines how technology billing data generators produce consistent cost and usage datasets. This repo links to that work. It does not host or modify the specification. It also hosts two unofficial community landscape pages on GitHub Pages at https://beau-finopsorg.github.io/focus-ecosystem/.
 
-Latest spec release: **v1.4**. In progress: **v1.5**. Registry last verified: **2026-11-20**.
+Latest spec release: **v1.5**. Registry last verified: **2026-12-11**.
 
 ## Start here
 
@@ -37,13 +37,14 @@ The normative FOCUS specification, its releases, and its source.
 
 | Name | Type | Description | Updated |
 |---|---|---|---|
-| [FOCUS Specification v1.4 (latest)](https://focus.finops.org/docs/specification/v1-4/) | doc | Latest published release. 123 columns, 5 datasets. | ⚪ Not dated |
+| [FOCUS Specification v1.5 (latest)](https://focus.finops.org/docs/specification/v1-5/) | doc | Latest published release. 150 columns, 6 datasets. | ⚪ Not dated |
+| [FOCUS Specification v1.4](https://focus.finops.org/docs/specification/v1-4/) | doc | 123 columns, 5 datasets. | ⚪ Not dated |
 | [FOCUS Specification v1.3](https://focus.finops.org/docs/specification/v1-3/) | doc | 78 columns, 3 datasets. | ⚪ Not dated |
 | [FOCUS Specification v1.2](https://focus.finops.org/docs/specification/v1-2/) | doc | 57 columns. Introduced SaaS and PaaS mappings. | ⚪ Not dated |
 | [FOCUS Specification v1.1](https://focus.finops.org/docs/specification/v1-1/) | doc | 50 columns. | ⚪ Not dated |
 | [FOCUS Specification v1.0](https://focus.finops.org/docs/specification/v1-0/) | doc | First general availability release. 43 columns. | ⚪ Not dated |
 | [FOCUS Specification v0.5](https://focus.finops.org/docs/specification/v0-5/) | doc | Pre-GA release. 21 columns. | ⚪ Not dated |
-| [FOCUS 1.5 Release Overview](https://focus.finops.org/focus-1-5-release-scope/) | doc | Scope of the in-progress 1.5 release, including AI token billing labels and a SKU Price dataset. | 🟢 2026-12-09 |
+| [FOCUS 1.5 Release Overview](https://focus.finops.org/focus-1-5-release-scope/) | doc | What the 1.5 release covers, including AI token billing labels, requester attribution, and a preview SKU Price dataset. | 🟢 2026-12-09 |
 | [FOCUS_Spec](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec) | repo | Source of the specification. Active development happens on the working_draft branch. | 🟢 2026-12-08 |
 | [FOCUS v1.3 PDF](https://focus.finops.org/wp-content/uploads/2025/12/FOCUS_spec-v1_3.pdf) | doc | Published PDF of v1.3. | 🔴 2025-12-09 |
 | [FOCUS v1.2 PDF](https://focus.finops.org/wp-content/uploads/2025/05/FOCUS-spec-v1_2.pdf) | doc | Published PDF of v1.2. | 🔴 2025-05-30 |

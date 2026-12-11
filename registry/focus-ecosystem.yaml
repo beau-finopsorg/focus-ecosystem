@@ -38,12 +38,21 @@ categories:
 
 entries:
   # ---- Specification ----
+  - id: spec-site-v1-5
+    name: FOCUS Specification v1.5 (latest)
+    category: spec
+    kind: doc
+    url: https://focus.finops.org/docs/specification/v1-5/
+    description: Latest published release. 150 columns, 6 datasets.
+    owner: FOCUS Project
+    status: active
+    verified: 2026-12-11
   - id: spec-site-v1-4
-    name: FOCUS Specification v1.4 (latest)
+    name: FOCUS Specification v1.4
     category: spec
     kind: doc
     url: https://focus.finops.org/docs/specification/v1-4/
-    description: Latest published release. 123 columns, 5 datasets.
+    description: 123 columns, 5 datasets.
     owner: FOCUS Project
     status: active
     verified: 2026-11-20
@@ -97,10 +106,10 @@ entries:
     category: spec
     kind: doc
     url: https://focus.finops.org/focus-1-5-release-scope/
-    description: Scope of the in-progress 1.5 release, including AI token billing labels and a SKU Price dataset.
+    description: What the 1.5 release covers, including AI token billing labels, requester attribution, and a preview SKU Price dataset.
     owner: FOCUS Project
     status: active
-    verified: 2026-11-20
+    verified: 2026-12-11
   - id: repo-focus-spec
     name: FOCUS_Spec
     category: spec
