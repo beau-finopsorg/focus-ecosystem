@@ -62,7 +62,10 @@ Unofficial community projects by Beau Nelford. They are not official FOCUS, FinO
 
 ## License and disclaimer
 
-The contents of this repo are under the MIT License. Linked projects keep their own licenses. The FOCUS specification is published under CC BY 4.0.
+- Code, scripts, and HTML/JS: [MIT](LICENSE), Copyright (c) 2026 Beau Nelford.
+- Written documentation: [CC BY 4.0](LICENSE-DOCS). See [LICENSE-NOTES.md](LICENSE-NOTES.md).
+
+Linked projects keep their own licenses. The FOCUS specification is published under CC BY 4.0.
 
 Names and marks belong to their owners. This repo is not an official publication. See the [project policies](https://lfprojects.org) for marks that belong to their owners.
 

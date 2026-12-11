@@ -8,4 +8,4 @@ This repo is a link index. It points to other people's work about the FinOps Ope
 - Links can go stale. If one is wrong, [open an issue](https://github.com/beau-finopsorg/focus-ecosystem/issues/new/choose) or a pull request.
 - For the specification itself, go to https://focus.finops.org. To give feedback on the specification, use https://focus.finops.org/feedback/.
 
-This repo's contents are under the MIT License. The specification is published under CC BY 4.0.
+Code, scripts, and HTML/JS in this repo are under the MIT License. Written documentation is under CC BY 4.0. The specification is published under CC BY 4.0.
