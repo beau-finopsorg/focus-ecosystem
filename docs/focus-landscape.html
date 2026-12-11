@@ -21,12 +21,11 @@
   .lhead .bf-lede + .bf-lede { margin-top: .75rem; }
 
   .bf-tool { min-height: 0; }
-  .lbar { position: sticky; top: var(--bf-nav-h); z-index: 40; align-items: center; }
+  .lbar { position: sticky; top: var(--bf-nav-h); z-index: var(--bf-z-sticky); align-items: center; }
   .lbar .bf-input { width: min(320px, 100%); }
   .lbar .bf-seg button { display: inline-flex; align-items: center; gap: 6px; }
   .lbar .bf-seg svg { width: 13px; height: 13px; }
-  .lcheck { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: .875rem; color: var(--bf-fg); cursor: pointer; }
-  .lcheck input { width: 16px; height: 16px; margin: 0; }
+  .lbar .bf-switch { min-height: 36px; font-size: .875rem; }
   .zoom { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: .875rem; color: var(--bf-fg-2); }
   .zoom input[type=range] { width: 110px; }
   .counts { font-size: .875rem; color: var(--bf-fg-2); white-space: nowrap; align-self: center; }
@@ -41,9 +40,11 @@
   .lane-role { font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 980px; background: var(--bf-neutral-bg); color: var(--bf-neutral-fg); }
 
   .info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--bf-fg-2); color: var(--bf-fg-2); font: 700 10px/1 var(--bf-mono); cursor: help; flex: none; }
-  .info .tip { position: absolute; top: 145%; left: 0; z-index: 60; width: 300px; max-width: 78vw; background: var(--bf-night); color: var(--bf-snow); font: 400 .8125rem/1.5 var(--bf-sans); padding: .65rem .8rem; border-radius: var(--bf-r-sm); box-shadow: 0 10px 30px rgba(0,0,0,.3); display: none; text-align: left; letter-spacing: 0; text-transform: none; }
-  /* Hidden tips use display: none so they never widen the page. */
-  .info:hover .tip, .info:focus .tip { display: block; }
+  /* Tooltips are bf-tooltip inside bf-tip triggers; bf.css shows, hides, and pins them on phones.
+     The page sets placement only. */
+  .info > .bf-tooltip { top: calc(100% + 8px); bottom: auto; left: 0; translate: none; width: 300px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  /* Category info icons sit at the card's right edge, so their tips open leftward. */
+  .cat-head .info > .bf-tooltip { left: auto; right: 0; }
 
   .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(180px, calc(var(--tile) * 3.4), 360px), 1fr)); gap: .8rem; align-items: start; }
   .cat { border-radius: var(--bf-r-sm); background: var(--bf-code-bg); box-shadow: inset 0 0 0 1px var(--bf-line); overflow: hidden; }
@@ -53,13 +54,12 @@
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile), 1fr)); gap: var(--gap); padding: var(--gap); }
 
   .tile { position: relative; aspect-ratio: 1 / 1; background: var(--bf-card); box-shadow: inset 0 0 0 1px var(--bf-line); border-radius: 7px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; transition: transform .12s, box-shadow .12s; }
-  .tile:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--bf-fg-2), 0 8px 20px -12px rgba(0,0,0,.35); z-index: 5; }
+  .tile:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--bf-fg-2), 0 8px 20px -12px rgba(0,0,0,.35); z-index: calc(var(--bf-z-sticky) - 1); }
   .tile .name { font-size: .625rem; font-weight: 600; text-align: center; color: var(--bf-fg); line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; padding: 0 2px; }
-  .tile .nametip { position: absolute; bottom: 108%; left: 50%; transform: translateX(-50%) translateY(4px); background: var(--bf-night); color: var(--bf-snow); font-size: .75rem; white-space: nowrap; padding: .35rem .55rem; border-radius: 7px; display: none; pointer-events: none; z-index: 20; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
+  .tile > .bf-tooltip { white-space: nowrap; font-size: .75rem; padding: .35rem .55rem; }
   .tile .nametip b { display: block; font-weight: 600; }
   .tile .nametip em { font-style: normal; color: var(--bf-signal); font-size: .6875rem; }
   .tile .nametip i { display: block; font-style: normal; color: var(--bf-snow-2); font-size: .6875rem; }
-  .tile:hover .nametip, .tile:focus-visible .nametip { display: block; transform: translateX(-50%); }
 
   /* Two tiers: adopters full strength, tracking muted. */
   .tier-head { display: flex; align-items: center; gap: .4rem; padding: .5rem .7rem .15rem; font-size: .625rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
@@ -101,9 +101,9 @@
   .lnote .bf-callout p { font-size: .875rem; }
 
   @media (max-width: 1023px) { body[data-view="swimlane"] .group { grid-template-columns: 112px 1fr; } }
+  /* A transform would make the phone-pinned tooltip tile-relative, so no hover lift on phones. */
+  @media (max-width: 560px) { .tile:hover { transform: none; } }
   @media (max-width: 767px) {
-    /* Phones: pin info tips to the gutters, just below the icon. */
-    .info .tip { position: fixed; top: auto; left: var(--bf-gutter); right: var(--bf-gutter); width: auto; max-width: none; margin-top: 10px; }
     .zoom { display: none; }
     .lbar { position: static; }
     .counts { white-space: normal; }
@@ -123,7 +123,7 @@
   <nav class="bf-wrap bf-nav__in" aria-label="Main">
     <a class="bf-wordmark" href="index.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/><rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/><rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/><rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>
-      focus-ecosystem <span>unofficial</span>
+      <span class="bf-wordmark__name">focus-ecosystem</span> <span>unofficial</span>
     </a>
     <span class="bf-nav__title">Ecosystem landscape</span>
     <ul class="bf-nav__links">
@@ -160,7 +160,7 @@
       </div>
     </div>
 
-    <label class="lcheck"><input type="checkbox" id="adoptersOnly"> Adopters only</label>
+    <label class="bf-switch"><input type="checkbox" role="switch" id="adoptersOnly"><span>Adopters only</span></label>
 
     <label class="zoom"><span aria-hidden="true">−</span>
       <input id="zoom" type="range" min="44" max="104" step="2" value="58" aria-label="Zoom">
@@ -434,15 +434,15 @@ function tile(item) {
     : "";
   const stem = GAP[item.n];
   const body = `${badge}<span class="name">${item.n}</span>`;
-  const tip = `<span class="nametip"><b>${item.n}</b><em>${statusLine(item)}</em>${
+  const tip = `<span class="nametip bf-tooltip" role="tooltip"><b>${item.n}</b><em>${statusLine(item)}</em>${
     stem ? `<i>View community gap analysis ↗</i>` : ""}</span>`;
   const data = `data-adopter="${ad}" data-cert="${!!item.c}" data-name="${item.n.toLowerCase()}"`;
   if (stem) {
-    return `<a class="tile haslink${cls}" href="${gapHref(stem)}" target="_blank" rel="noopener" ${data}>
+    return `<a class="tile bf-tip haslink${cls}" href="${gapHref(stem)}" target="_blank" rel="noopener" ${data}>
     ${body}<span class="linkdot" aria-hidden="true">↗</span>${tip}
   </a>`;
   }
-  return `<div class="tile${cls}" ${data}>${body}${tip}</div>`;
+  return `<div class="tile bf-tip${cls}" ${data}>${body}${tip}</div>`;
 }
 
 /* Version order for the adopter tier: newest spec first, then certified, then name. */
@@ -466,7 +466,7 @@ function render() {
         <div class="cat-head">
           <h3>${c.name}</h3>
           <span class="count">${ad.length}/${c.items.length}</span>
-          <span class="info" tabindex="0">i<span class="tip">${c.tip}</span></span>
+          <span class="info bf-tip" tabindex="0">i<span class="tip bf-tooltip" role="tooltip">${c.tip}</span></span>
         </div>
         ${tier("Adopters", ad, "is-adopter")}
         ${tier("Tracking: not listed as adopting FOCUS", tr, "is-tracking")}
@@ -477,7 +477,7 @@ function render() {
         <span class="group-accent"></span>
         <h2>${g.group}</h2>
         <span class="lane-role">${g.role}</span>
-        <span class="info" tabindex="0">i<span class="tip">${g.tip}</span></span>
+        <span class="info bf-tip" tabindex="0">i<span class="tip bf-tooltip" role="tooltip">${g.tip}</span></span>
       </div>
       <div class="cats">${cats}</div>
     </section>`;
@@ -536,6 +536,21 @@ const zoom = document.getElementById("zoom");
 zoom.addEventListener("input", () => {
   document.documentElement.style.setProperty("--tile", zoom.value + "px");
 });
+
+/* ---- tooltip placement ---- */
+/* bf.css shows and hides the tips (and pins them on phones); the page keeps an
+   open tip inside the viewport by nudging it sideways. */
+function nudgeTip(e) {
+  const trig = e.target.closest && e.target.closest(".bf-tip"); if (!trig) return;
+  const tip = trig.querySelector(":scope > .bf-tooltip"); if (!tip) return;
+  tip.style.marginLeft = "";
+  if (matchMedia("(max-width: 560px)").matches) return;
+  const r = tip.getBoundingClientRect(), vw = document.documentElement.clientWidth, m = 8;
+  const shift = r.left < m ? m - r.left : r.right > vw - m ? (vw - m) - r.right : 0;
+  if (shift) tip.style.marginLeft = shift + "px";
+}
+document.getElementById("board").addEventListener("mouseover", nudgeTip);
+document.getElementById("board").addEventListener("focusin", nudgeTip);
 
 updateCounts();
 </script>
