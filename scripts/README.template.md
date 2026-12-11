@@ -2,7 +2,7 @@
 # FOCUS Ecosystem
 
 [![Link check](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/link-check.yml/badge.svg)](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/link-check.yml)
-[![Link freshness](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/freshness.yml/badge.svg)](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/freshness.yml)
+[![Weekly registry refresh](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/freshness.yml/badge.svg)](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/freshness.yml)
 [![Spec freshness](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/spec-version-watch.yml/badge.svg)](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/spec-version-watch.yml)
 
 One index of everything around the FinOps Open Cost and Usage Specification (FOCUS): the spec, column and use case libraries, sandbox, validator, converters, tools, conformance program, and the data generators that publish FOCUS.
@@ -29,7 +29,7 @@ Latest spec release: **v1.5**. Registry last verified: **{{VERIFIED}}**.
 
 🟢 within 90 days · 🟡 within a year · 🔴 over a year · ⚪ the source publishes no date and has not changed since tracking began
 
-Dates come from commit history, package releases, page metadata, or sitemaps. A date marked \* is when the weekly check first saw the page text change, so it is accurate to within a week.
+Dates come from commit history, package releases, spec release dates, page metadata, or sitemaps. A date marked \* is when the weekly check first saw the page text change, so it is accurate to within a week.
 
 {{INDEX}}
 ## GitHub organizations
@@ -47,7 +47,7 @@ Unofficial community projects by Beau Nelford. They are not official FOCUS, FinO
 |---|---|---|
 | [focus-ecosystem](https://github.com/beau-finopsorg/focus-ecosystem) (this repo) | [Pages](https://beau-finopsorg.github.io/focus-ecosystem/) | This index, plus the ecosystem landscape and data generator readiness landscape pages. |
 | [focus-gap-analyses](https://github.com/beau-finopsorg/focus-gap-analyses) | [Pages](https://beau-finopsorg.github.io/focus-gap-analyses/) | Readiness scorecard and gap analyses of 98 data generators, based on public documentation only. Ratings are not certification results. |
-| [focus-tools](https://github.com/beau-finopsorg/focus-tools) | [Pages](https://beau-finopsorg.github.io/focus-tools/) | Schema maps (FOCUS 1.0 through 1.5) and reference architectures. Version 1.5 is a candidate / pre-release. |
+| [focus-tools](https://github.com/beau-finopsorg/focus-tools) | [Pages](https://beau-finopsorg.github.io/focus-tools/) | Schema maps (FOCUS 1.0 through 1.5) and reference architectures. |
 
 ## Machine-readable registry
 
@@ -56,7 +56,7 @@ Unofficial community projects by Beau Nelford. They are not official FOCUS, FinO
 ## Keeping this current
 
 - A weekly workflow checks every link and opens an issue when one breaks.
-- A weekly workflow records when each linked resource last changed and opens a pull request with the dates.
+- A weekly workflow syncs the data generator table with the FOCUS provider directory, records when each linked resource last changed, and opens a pull request that merges once checks pass.
 - Every pull request checks that this README matches the registry.
 - Open questions about coverage are tracked in [docs/backlog.md](docs/backlog.md).
 

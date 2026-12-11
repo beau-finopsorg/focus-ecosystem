@@ -9,9 +9,8 @@ Gaps found when this index was first built (2026-11-20). Close each by confirmin
 - **FOCUS Validator docs page** on focus.finops.org returned no content when checked. Confirm or drop.
 - **Training.** The Intro to FOCUS and Certified FOCUS Analyst courses are referenced on focus.finops.org, but no canonical URLs were confirmed.
 - **Per-provider conformance gap reports** and the latest FOCUS version each provider supports are on the Get Started page and change often. Consider adding them as structured data.
-- **IBM Cloud** appears in the provider directory, but the directory's URL for it duplicates Huawei Cloud's. It was left out of the provider table.
 - **Converter coverage.** The `focus_converters` README names AWS, Google Cloud, Azure, and Oracle Cloud. Several providers now export FOCUS natively, so confirm how current the converter rules are before recommending them.
-- **Spec version PDFs** for v1.0 and v1.4 were not located.
+- **Spec version PDFs** for v1.0 and v1.5 were not located. v1.5 shipped on 2026-12-03, so its PDF may still be coming.
 
 ## Ideas
 
