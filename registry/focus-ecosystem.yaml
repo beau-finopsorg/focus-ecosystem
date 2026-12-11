@@ -119,6 +119,15 @@ entries:
     owner: FinOps-Open-Cost-and-Usage-Spec
     status: active
     verified: 2026-11-20
+  - id: spec-pdf-v1-4
+    name: FOCUS v1.4 PDF
+    category: spec
+    kind: doc
+    url: https://focus.finops.org/wp-content/uploads/2026/06/FOCUS_spec-v1_4.pdf
+    description: Published PDF of v1.4.
+    owner: FOCUS Project
+    status: active
+    verified: 2026-12-11
   - id: spec-pdf-v1-3
     name: FOCUS v1.3 PDF
     category: spec
@@ -354,10 +363,10 @@ entries:
     category: "tooling"
     kind: "repo"
     url: "https://github.com/beau-finopsorg/focus-tools"
-    description: "Unofficial community schema maps (FOCUS 1.0 through 1.5) and reference architectures. Version 1.5 is a candidate / pre-release."
+    description: "Unofficial community schema maps (FOCUS 1.0 through 1.5) and reference architectures."
     owner: "Beau Nelford (community)"
     status: "active"
-    verified: "2026-11-20"
+    verified: "2026-12-11"
   - id: "site-focus-tools"
     name: "focus-tools (pages)"
     category: "tooling"
@@ -566,14 +575,16 @@ providers:
   - { name: Google Cloud, url: "https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-focus-setup" }
   - { name: Grafana Cloud, url: "https://grafana.com/docs/grafana-cloud/cost-management-and-billing/focus/" }
   - { name: Huawei Cloud, url: "https://support.huaweicloud.com/intl/en-us/usermanual-cost/costcenter_000002_03_07.html" }
+  - { name: IBM Cloud, url: "https://cloud.ibm.com/docs/apis/enterprise-apis/resource-usage-reports#get-a-focus-report-for-an-enterprise" }
+  - { name: Magalu Cloud, url: "https://docs.magalu.cloud/docs/finops/bss/billing-info/focus-invoice" }
   - { name: Microsoft Azure, url: "https://learn.microsoft.com/azure/cost-management-billing/costs/tutorial-export-acm-data" }
   - { name: MongoDB, url: "https://www.mongodb.com/products/updates/now-ga-mongodb-atlas-support-for-focus-v1-3-cost-and-usage-reports/" }
   - { name: Nebius, url: "https://docs.nebius.com/signup-billing/usage/export" }
   - { name: Oracle Cloud, url: "https://docs.oracle.com/iaas/Content/Billing/Tasks/accessingusagereports.htm" }
   - { name: OVHcloud, url: "https://docs.ovhcloud.com/en/guides/manage-and-operate/cost-center/export-billing-data-to-bucket" }
+  - { name: Pinecone, url: "https://docs.pinecone.io/admin/billing/download-usage-report" }
   - { name: Redis, url: "https://redis.io/docs/latest/operate/rc/api/examples/generate-cost-report/" }
   - { name: Snowflake, url: "https://docs.snowflake.com/en/sql-reference/billing/focus_cost_usage_v1_3" }
   - { name: STACKIT, url: "https://docs.stackit.cloud/platform/cost-and-billing/focus/" }
   - { name: Tencent Cloud, url: "https://intl.cloud.tencent.com/document/product/555/67495" }
   - { name: Vercel, url: "https://vercel.com/docs/rest-api/billing/list-focus-billing-charges" }
-  # IBM Cloud is in the directory but its URL there duplicates Huawei's. Excluded until the source is corrected.

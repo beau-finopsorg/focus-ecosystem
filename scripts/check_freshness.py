@@ -9,6 +9,7 @@ resolved with the most precise source available, in this order:
   page-metadata  dateModified, article:modified_time, ms.date, and similar
   sitemap        <lastmod> for the URL in the host's sitemap
   http-header    Last-Modified, trusted for non-HTML files only
+  spec-release   spec version pages: the FOCUS_Spec release date for that version
   content-change the page text changed since the previous run
 
 Usage:
@@ -91,6 +92,28 @@ def from_github(url: str) -> str | None:
     body, _ = fetch(api, headers=headers)
     commits = json.loads(body)
     return to_date(commits[0]["commit"]["committer"]["date"]) if commits else None
+
+
+_releases: dict[str, str] | None = None
+_releases_lock = Lock()
+
+
+def spec_release(url: str) -> str | None:
+    """Release date of the FOCUS_Spec tag matching a spec version page, such as v1-5 to v1.5."""
+    global _releases
+    m = re.match(r"https://focus\.finops\.org/docs/specification/v(\d+)-(\d+)/?$", url)
+    if not m:
+        return None
+    with _releases_lock:
+        if _releases is None:
+            headers = {"Accept": "application/vnd.github+json"}
+            if os.environ.get("GITHUB_TOKEN"):
+                headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+            body, _ = fetch("https://api.github.com/repos/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/releases?per_page=100",
+                            headers=headers)
+            _releases = {r["tag_name"]: to_date(r["published_at"]) for r in json.loads(body)
+                         if not r["draft"] and not r["prerelease"]}
+    return _releases.get(f"v{m.group(1)}.{m.group(2)}")
 
 
 def from_pypi(url: str) -> str | None:
@@ -236,6 +259,13 @@ def resolve(url: str, prev: dict, today: str) -> dict:
 
     if prev.get("hash") and prev["hash"] != digest:
         return {**record, "updated": today, "source": "content-change"}
+
+    released = spec_release(url)
+    if released:
+        # A page edit after the release is newer news than the release itself.
+        if prev.get("source") == "content-change" and prev.get("updated", "") > released:
+            return {**record, "updated": prev["updated"], "source": "content-change"}
+        return {**record, "updated": released, "source": "spec-release"}
     since = prev.get("tracking_since", today) if prev.get("hash") else today
     return {**record, "updated": prev.get("updated") if prev.get("hash") else None,
             "source": "content-change", "tracking_since": since}

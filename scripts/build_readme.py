@@ -55,7 +55,7 @@ def render(data: dict, fresh: dict) -> str:
             )
         out.append("")
     out.append("### Data generators publishing FOCUS\n")
-    out.append("Providers listed in the FOCUS provider directory.\n")
+    out.append("Providers listed in the [FOCUS provider directory](https://focus.finops.org/docs/implementation/get-started/get-started-with-focus-datasets/), synced weekly.\n")
     out.append("| Provider | Getting started | Updated |")
     out.append("|---|---|---|")
     for p in data["providers"]:

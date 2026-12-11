@@ -9,6 +9,8 @@ Add or fix an entry by editing [`registry/focus-ecosystem.yaml`](registry/focus-
 
 `registry/freshness.json` is generated weekly by `scripts/check_freshness.py`. Do not edit it by hand. A new link shows as not dated until the next weekly run.
 
+The `providers` list is synced weekly from the [FOCUS provider directory](https://focus.finops.org/docs/implementation/get-started/get-started-with-focus-datasets/) by `scripts/sync_providers.py`. Fix a provider at the source, because hand edits to it are overwritten. Keep `providers` as the last key in the registry.
+
 ## Rules
 
 - Link to the canonical source, not a mirror or a blog post about it, unless the post is the only documentation.
