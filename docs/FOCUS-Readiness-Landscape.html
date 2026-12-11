@@ -4,85 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FOCUS Data Generator Readiness Landscape (unofficial)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c5f24a'/%3E%3Crect x='6' y='6' width='3' height='12' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='10.5' y='9' width='3' height='9' rx='1.5' fill='%230a0a0b'/%3E%3Crect x='15' y='12' width='3' height='6' rx='1.5' fill='%230a0a0b'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('bf-js')</script>
+<link rel="stylesheet" href="design/bf.css">
+<script src="design/bf.js" defer></script>
+
 <style>
-  :root{
-    --focus-purple:#bd3bfd;--focus-dark:#2B3F50;
-    --partial:rgba(31,163,130,.20);--partial-b:#0f5c47;
-    --notyet:rgba(245,166,35,.14);--notyet-b:#7a4f00;
-    --cert:#2B3F50;
-    --text-body:rgba(0,0,0,.92);--text-secondary:rgba(0,0,0,.66);--text-muted:rgba(0,0,0,.5);
-    --border-subtle:rgba(0,0,0,.08);--border:rgba(0,0,0,.12);
-    --bg:#fff;--bg-tint:#f7f8fa;
-    --font-sans:"IBM Plex Sans",sans-serif;--radius:8px;--pill:9999px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:var(--font-sans);color:var(--text-body);background:var(--bg);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased;}
-  a{color:var(--focus-purple);}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 2rem;}
-  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
-  .unofficial-banner{background:#fff8e8;border-bottom:1px solid #e6d19a;color:var(--focus-dark);font-size:.85rem;line-height:1.5;}
-  .unofficial-banner p{max-width:1100px;margin:0 auto;padding:.65rem 2rem;}
-  .sitenav{border-bottom:1px solid var(--border);font-size:.85rem;}
-  .sitenav ul{list-style:none;max-width:1100px;margin:0 auto;padding:.5rem 2rem;display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;}
-  .sitenav a{color:var(--focus-dark);text-decoration:none;font-weight:500;}
-  .sitenav a:hover{color:var(--focus-purple);text-decoration:underline;}
-  .sitenav a[aria-current="page"]{color:var(--focus-purple);font-weight:600;}
-  .sitenav .home{font-weight:700;}
-  .hero{background:var(--focus-dark);color:#fff;padding:2.6rem 0 2.3rem;}
-  .eyebrow{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--focus-purple);border-radius:var(--pill);padding:.35rem .9rem;margin-bottom:1rem;}
-  .hero h1{font-size:2.1rem;font-weight:700;line-height:1.15;margin-bottom:.8rem;}
-  .hero p{font-size:1.05rem;color:rgba(255,255,255,.82);max-width:780px;margin:0 0 .6rem;}
-  .hero p:last-child{margin-bottom:0;}
-  .hero a{color:#fff;}
-  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:1.3rem 0 .2rem;font-size:.85rem;color:var(--text-secondary);}
-  .legend span{display:inline-flex;align-items:center;gap:7px;}
-  .sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--border);}
-  section{padding:1.6rem 0;border-bottom:1px solid var(--border-subtle);}
-  h2{font-size:1.15rem;font-weight:600;margin-bottom:.2rem;}
-  .sub{font-size:.85rem;color:var(--text-muted);margin-bottom:.8rem;}
-  .grid{display:flex;flex-wrap:wrap;gap:8px;}
-  .chip{border-radius:var(--radius);padding:7px 12px;font-size:.85rem;font-weight:500;border:1px solid var(--border);line-height:1.2;}
-  a.chip{text-decoration:none;transition:transform .12s,box-shadow .12s;}
-  a.chip:hover,a.chip:focus{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,.14);}
-  .chip small{display:block;font-size:.7rem;font-weight:400;color:var(--text-muted);margin-top:1px;}
-  .partial{background:var(--partial);color:var(--partial-b);}
-  .notyet{background:var(--notyet);color:var(--notyet-b);}
-  .cert{background:var(--cert);color:#fff;border-color:var(--cert);}
-  .cert small{color:rgba(255,255,255,.75);}
-  .sup{background:#fff;color:var(--cert);border:1px solid var(--cert);}
-  .note{font-size:.85rem;color:var(--text-secondary);padding:1.3rem 0 0;}
-  footer{background:var(--focus-dark);color:rgba(255,255,255,.78);padding:2rem 0;font-size:.8125rem;}
-  footer p + p{margin-top:.8rem;}
-  footer a{color:#fff;text-decoration:underline;} footer strong{color:#fff;}
-  @media (max-width:720px){.wrap,.unofficial-banner p,.sitenav ul{padding-left:1.1rem;padding-right:1.1rem;}.hero h1{font-size:1.6rem;}}
+  /* Page-specific: chip grid and legend. Everything else comes from design/bf.css.
+     Status mapping: certified = solid ink, supported = outlined ink,
+     partially aligned = ok tint, not yet aligned = warn tint. */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .rhead { padding: clamp(36px, 6vw, 64px) 0 clamp(28px, 4vw, 44px); }
+  .rhead .bf-h2 { margin: 0; max-width: 22ch; }
+  .rhead .bf-lede { max-width: 62ch; font-size: clamp(1rem, 1.4vw, 1.15rem); }
+  .rhead .bf-lede + .bf-lede { margin-top: .75rem; }
+  .rbody { padding-bottom: clamp(24px, 4vw, 40px); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 24px 0 4px; font-size: .875rem; color: var(--bf-fg-2); }
+  .legend > span { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  .note { font-size: .875rem; color: var(--bf-fg-2); padding: 12px 0 8px; max-width: 80ch; margin: 0; }
+  .rbody section { padding: 28px 0; border-top: 1px solid var(--bf-line); }
+  .rbody h2 { font-size: 1.125rem; font-weight: 650; letter-spacing: -.02em; margin: 0 0 .25rem; color: var(--bf-fg); }
+  .sub { font-size: .875rem; color: var(--bf-fg-2); margin-bottom: .9rem; max-width: 80ch; }
+  .grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border-radius: var(--bf-r-sm); padding: 7px 12px; font-size: .875rem; font-weight: 600; line-height: 1.2; box-shadow: inset 0 0 0 1px var(--bf-line); }
+  a.chip { text-decoration: none; transition: transform .12s, box-shadow .12s; }
+  a.chip:hover, a.chip:focus-visible { transform: translateY(-1px); box-shadow: inset 0 0 0 1px currentColor, 0 6px 14px -8px rgba(0,0,0,.35); }
+  .chip small { display: block; font-size: .6875rem; font-weight: 500; margin-top: 1px; }
+  .partial { background: var(--bf-ok-bg); color: var(--bf-ok-fg); }
+  .notyet { background: var(--bf-warn-bg); color: var(--bf-warn-fg); }
+  .cert { background: var(--bf-ink); color: var(--bf-snow); box-shadow: none; }
+  .cert small { color: var(--bf-snow-2); }
+  .sup { background: var(--bf-card); color: var(--bf-ink); box-shadow: inset 0 0 0 1.5px var(--bf-ink); }
+  .rnote { padding: 0 0 clamp(40px, 6vw, 64px); }
+  .rnote .bf-callout p { font-size: .875rem; }
 </style>
+
 </head>
 <body>
-<aside class="unofficial-banner" aria-label="Unofficial notice">
-  <p><strong>Unofficial community project</strong> by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. Community ratings shown here are a reading of public documentation, not a certification result. Official certification, where it exists, is labeled separately as FinOps Certified FOCUS Conformant.</p>
-</aside>
-<nav class="sitenav" aria-label="Site">
-  <ul>
-    <li><a class="home" href="index.html">FOCUS ecosystem</a></li>
-    <li><a href="focus-landscape.html">Landscape</a></li>
-    <li><a href="FOCUS-Readiness-Landscape.html" aria-current="page">Readiness landscape</a></li>
-    <li><a href="https://github.com/beau-finopsorg/focus-ecosystem">GitHub repo</a></li>
-  </ul>
-</nav>
+<a class="bf-skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">FOCUS data generator landscape</span>
-    <h1>The provider landscape, shaded by FOCUS readiness</h1>
-    <p>The 98 data generators covered by the community gap analyses, grouped by category and shaded by the published readiness levels. There are 100 chips because Linode and Kong each appear twice, once per billing surface. Each chip links to its gap analysis.</p>
-    <p>For dimension-level detail and the latest ratings, see the <a href="https://beau-finopsorg.github.io/focus-gap-analyses/">readiness scorecard</a> and the <a href="https://beau-finopsorg.github.io/focus-gap-analyses/by-company.html">by-company index</a>.</p>
-  </div>
+<aside class="bf-notice" role="note" aria-label="Unofficial project notice">
+  <b>Unofficial community project.</b> A personal and community project by Beau Nelford, FOCUS Technical Community Architect, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. Community ratings shown here are a reading of public documentation, not a certification result. Official certification, where it exists, is labeled separately as FinOps Certified FOCUS Conformant. <a href="https://github.com/beau-finopsorg/focus-ecosystem/blob/main/DISCLAIMER.md">Disclaimer</a>
+</aside>
+
+<header class="bf-nav bf-nav--compact">
+  <nav class="bf-wrap bf-nav__in" aria-label="Main">
+    <a class="bf-wordmark" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c5f24a"/><rect x="6" y="6" width="3" height="12" rx="1.5" fill="#0a0a0b"/><rect x="10.5" y="9" width="3" height="9" rx="1.5" fill="#0a0a0b"/><rect x="15" y="12" width="3" height="6" rx="1.5" fill="#0a0a0b"/></svg>
+      focus-ecosystem <span>unofficial</span>
+    </a>
+    <span class="bf-nav__title">Readiness landscape</span>
+    <ul class="bf-nav__links">
+      <li class="bf-keep"><a href="focus-landscape.html">Landscape</a></li>
+      <li><a href="FOCUS-Readiness-Landscape.html" aria-current="page">Readiness landscape</a></li>
+      <li class="bf-keep"><a href="https://github.com/beau-finopsorg/focus-ecosystem">GitHub</a></li>
+    </ul>
+  </nav>
 </header>
 
-<div class="wrap">
+<main id="main">
+<section class="bf-dark rhead" aria-labelledby="page-title">
+  <div class="bf-wrap">
+    <span class="bf-eyebrow">FOCUS data generator landscape</span>
+    <h1 class="bf-h2" id="page-title">The provider landscape, shaded by FOCUS readiness</h1>
+    <p class="bf-lede">The 98 data generators covered by the community gap analyses, grouped by category and shaded by the published readiness levels. There are 100 chips because Linode and Kong each appear twice, once per billing surface. Each chip links to its gap analysis.</p>
+    <p class="bf-lede">For dimension-level detail and the latest ratings, see the <a href="https://beau-finopsorg.github.io/focus-gap-analyses/">readiness scorecard</a> and the <a href="https://beau-finopsorg.github.io/focus-gap-analyses/by-company.html">by-company index</a>.</p>
+  </div>
+</section>
+
+<div class="bf-light rbody">
+
+<div class="bf-wrap">
   <div class="legend" role="list" aria-label="Legend">
     <span role="listitem"><span class="sw cert"></span>FinOps Certified FOCUS Conformant (official)</span>
     <span role="listitem"><span class="sw sup"></span>Supported (official: gave the Foundation a FOCUS export)</span>
@@ -92,7 +86,7 @@
   <p class="note">Official labels come from the FinOps Foundation via <a href="https://focus.finops.org/get-started/">focus.finops.org/get-started</a>. Community labels are a reading of each vendor&rsquo;s public documentation. Category placement is editorial.</p>
 </div>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>FinOps Certified FOCUS Conformant and Supported data generators</h2>
   <div class="sub">Official statuses, not community ratings. AWS and Nebius are FinOps Certified FOCUS Conformant (solid). The other 11 are Supported, meaning they have given the Foundation a FOCUS export (outlined); the tag is the latest FOCUS version each ships. Check focus.finops.org for the current list.</div>
   <div class="grid">
@@ -112,7 +106,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>Neocloud giants</h2>
   <div class="sub">The largest dedicated AI clouds.</div>
   <div class="grid">
@@ -122,7 +116,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>GPU and AI neoclouds</h2>
   <div class="sub">Dedicated compute clouds. Most have the usage substance but need FOCUS shaping.</div>
   <div class="grid">
@@ -143,7 +137,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>GPU brokers and marketplaces</h2>
   <div class="sub">Aggregators reselling third-party capacity, including decentralized networks. Brokers rarely publish charge-level billing, and none here is yet aligned per public documentation.</div>
   <div class="grid">
@@ -158,7 +152,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>AI models, APIs, and AI platforms</h2>
   <div class="sub">Token-metered inference, model APIs, AI infrastructure, and AI applications.</div>
   <div class="grid">
@@ -174,7 +168,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>Developer platforms, edge, and DevOps</h2>
   <div class="sub">Usage plus seat billing for developer tooling, PaaS, API, and edge platforms.</div>
   <div class="grid">
@@ -195,7 +189,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>Data, databases, streaming, and observability</h2>
   <div class="sub">Consumption-metered data platforms, databases, storage, and monitoring.</div>
   <div class="grid">
@@ -216,7 +210,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>Enterprise SaaS, software, and licenses</h2>
   <div class="sub">Seat, subscription, and usage billing, mostly invoice or annual grained, including communications and security SaaS.</div>
   <div class="grid">
@@ -237,7 +231,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>Sovereign and regional clouds</h2>
   <div class="sub">National and regional AI clouds. Public billing documentation is often limited, so several ratings are provisional.</div>
   <div class="grid">
@@ -251,7 +245,7 @@
   </div>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="bf-wrap">
   <h2>FinOps and cloud optimization tools</h2>
   <div class="sub">Cost-management and optimization vendors, assessed as data generators of their own billing.</div>
   <div class="grid">
@@ -262,9 +256,27 @@
   </div>
 </div></section>
 
-<footer class="unofficial-footer"><div class="wrap">
-  <p>100 chips covering 98 analyzed data generators. Official: 2 FinOps Certified FOCUS Conformant (AWS, Nebius) and 11 Supported, per <a href="https://focus.finops.org/get-started/">focus.finops.org/get-started</a>. Community readings of public documentation: 28 chips Partially aligned and 59 chips Not yet aligned (per public docs). Linode and Kong each appear twice, once per billing surface, and each surface carries its own rating. Category placement is editorial. For current ratings, see the <a href="https://beau-finopsorg.github.io/focus-gap-analyses/">readiness scorecard</a> and the <a href="https://beau-finopsorg.github.io/focus-gap-analyses/by-company.html">by-company index</a>.</p>
-  <p>Unofficial community project by Beau Nelford. Content licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names and marks belong to their owners. The specification is published at <a href="https://focus.finops.org">focus.finops.org</a>. Corrections are welcome by <a href="https://github.com/beau-finopsorg/focus-ecosystem/issues">issue</a> or <a href="https://github.com/beau-finopsorg/focus-ecosystem/pulls">pull request</a>.</p>
-</div></footer>
+</div>
+
+<div class="bf-light rnote">
+  <div class="bf-wrap">
+    <div class="bf-callout bf-callout--note">
+      <div class="bf-callout__body"><p>100 chips covering 98 analyzed data generators. Official: 2 FinOps Certified FOCUS Conformant (AWS, Nebius) and 11 Supported, per <a href="https://focus.finops.org/get-started/">focus.finops.org/get-started</a>. Community readings of public documentation: 28 chips Partially aligned and 59 chips Not yet aligned (per public docs). Linode and Kong each appear twice, once per billing surface, and each surface carries its own rating. Category placement is editorial. For current ratings, see the <a href="https://beau-finopsorg.github.io/focus-gap-analyses/">readiness scorecard</a> and the <a href="https://beau-finopsorg.github.io/focus-gap-analyses/by-company.html">by-company index</a>.</p></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="bf-footer">
+  <div class="bf-wrap">
+    <p>Unofficial community project by Beau Nelford, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication. The published specification at <a href="https://focus.finops.org">focus.finops.org</a> is authoritative.</p>
+    <p>Content licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Product names and marks belong to their owners. Corrections are welcome by <a href="https://github.com/beau-finopsorg/focus-ecosystem/issues">issue</a> or <a href="https://github.com/beau-finopsorg/focus-ecosystem/pulls">pull request</a>.</p>
+    <div class="bf-footer__row">
+      <a href="https://github.com/beau-finopsorg/focus-ecosystem">Source and issues</a>
+      <a href="https://github.com/beau-finopsorg/focus-ecosystem/blob/main/DISCLAIMER.md">Disclaimer</a>
+      <a href="https://focus.finops.org/feedback/">Specification feedback</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
