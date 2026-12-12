@@ -1,9 +1,15 @@
 <!-- GENERATED FILE. Edit scripts/README.template.md or registry/focus-ecosystem.yaml, then run scripts/build_readme.py. -->
 # FOCUS Ecosystem
 
+[![Unofficial community project](https://img.shields.io/badge/unofficial-community%20project-c5f24a?labelColor=0a0a0b)](DISCLAIMER.md)
+[![Website](https://img.shields.io/website?url=https%3A%2F%2Fbeau-finopsorg.github.io%2Ffocus-ecosystem%2F&label=site)](https://beau-finopsorg.github.io/focus-ecosystem/)
 [![Link check](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/link-check.yml/badge.svg)](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/link-check.yml)
 [![Weekly registry refresh](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/freshness.yml/badge.svg)](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/freshness.yml)
 [![Spec freshness](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/spec-version-watch.yml/badge.svg)](https://github.com/beau-finopsorg/focus-ecosystem/actions/workflows/spec-version-watch.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-555)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-555)](LICENSE-DOCS)
+[![Last commit](https://img.shields.io/github/last-commit/beau-finopsorg/focus-ecosystem)](https://github.com/beau-finopsorg/focus-ecosystem/commits/main)
+[![Open issues](https://img.shields.io/github/issues/beau-finopsorg/focus-ecosystem)](https://github.com/beau-finopsorg/focus-ecosystem/issues)
 
 One index of everything around the FinOps Open Cost and Usage Specification (FOCUS): the spec, column and use case libraries, sandbox, validator, converters, tools, conformance program, and the data generators that publish FOCUS.
 
