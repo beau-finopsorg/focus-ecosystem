@@ -153,7 +153,7 @@ Who produces and consumes FOCUS, and how to start.
 | [FinOps Foundation FOCUS topic page](https://www.finops.org/topic/focus/) | site | FOCUS content on finops.org. | 🟢 2026-12-08 |
 | [focus-gap-analyses](https://github.com/beau-finopsorg/focus-gap-analyses) | repo | Unofficial community gap analyses of 98 data generators, based on public documentation only. Ratings are not certification results. | 🟢 2026-11-21 |
 | [focus-gap-analyses (pages)](https://beau-finopsorg.github.io/focus-gap-analyses/) | site | Readiness scorecard, by-company index, and HTML copies of the 98 unofficial community gap analyses. | ⚪ Not dated |
-| [focus-ecosystem (pages)](https://beau-finopsorg.github.io/focus-ecosystem/) | site | Unofficial community landscape pages: the FOCUS ecosystem landscape (adoption data retrieved 2026-09-08) and the data generator readiness landscape. Ratings are not certification results. | ⚪ Not dated |
+| [focus-ecosystem (pages)](https://beau-finopsorg.github.io/focus-ecosystem/) | site | Unofficial community landscape pages: the FOCUS ecosystem landscape (adoption data retrieved 2026-12-13) and the data generator readiness landscape. Ratings are not certification results. | ⚪ Not dated |
 
 ### Community
 
