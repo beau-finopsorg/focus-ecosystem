@@ -48,7 +48,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$BRANCH"
-          git add registry/focus-ecosystem.yaml registry/freshness.json README.md
+          git add registry/focus-ecosystem.yaml registry/freshness.json README.md docs/focus-index.html docs/focus-index.md
           git commit -m "Weekly registry refresh"
           git push --force origin "$BRANCH"
           {

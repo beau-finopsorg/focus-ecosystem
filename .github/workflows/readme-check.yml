@@ -1,4 +1,4 @@
-name: README matches registry
+name: README and resource index match registry
 
 on:
   pull_request:

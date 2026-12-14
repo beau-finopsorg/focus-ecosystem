@@ -4,6 +4,10 @@
 
 The home page is also available as Markdown at https://beau-finopsorg.github.io/focus-ecosystem/index.md. The structured data behind the landscapes is the YAML registry in the GitHub repository.
 
+## Index
+
+- [Resource index](https://beau-finopsorg.github.io/focus-ecosystem/focus-index.html): Every specification resource, tool, program, and data generator around FOCUS, with when each last changed. Markdown: https://beau-finopsorg.github.io/focus-ecosystem/focus-index.md
+
 ## Landscapes
 
 - [Ecosystem landscape](https://beau-finopsorg.github.io/focus-ecosystem/focus-landscape.html): Data generators, hybrid tooling, and consumer tools, with adoption status sourced from focus.finops.org.

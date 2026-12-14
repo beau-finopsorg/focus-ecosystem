@@ -1,11 +1,11 @@
 # Contributing
 
-Add or fix an entry by editing [`registry/focus-ecosystem.yaml`](registry/focus-ecosystem.yaml). Do not edit `README.md` directly.
+Add or fix an entry by editing [`registry/focus-ecosystem.yaml`](registry/focus-ecosystem.yaml). Do not edit `README.md`, `docs/focus-index.md`, or the generated block of `docs/focus-index.html` directly.
 
 1. Add an entry under `entries` with a unique `id`, a `category` from the list at the top of the file, a `kind`, the canonical `url`, a one-sentence `description`, the `owner`, a `status`, and today's date in `verified`.
 2. Run `pip install pyyaml` then `python3 scripts/build_readme.py`.
-3. Commit both the YAML and the regenerated `README.md`.
-4. Open a pull request. CI checks that the README matches the registry and that links resolve.
+3. Commit the YAML with the regenerated `README.md`, `docs/focus-index.md`, and `docs/focus-index.html`.
+4. Open a pull request. CI checks that the README and the resource index page match the registry and that links resolve.
 
 `registry/freshness.json` is generated weekly by `scripts/check_freshness.py`. Do not edit it by hand. A new link shows as not dated until the next weekly run.
 
