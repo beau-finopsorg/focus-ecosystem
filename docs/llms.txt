@@ -1,0 +1,19 @@
+# FOCUS ecosystem (unofficial)
+
+> Unofficial community landscape views of the FinOps Open Cost and Usage Specification (FOCUS) ecosystem: who produces, consumes, and supports FOCUS data. An unofficial community project by Beau Nelford, acting in a personal and community capacity. Not an official FOCUS, FinOps Foundation, or Linux Foundation publication; the published specification at https://focus.finops.org is authoritative.
+
+The home page is also available as Markdown at https://beau-finopsorg.github.io/focus-ecosystem/index.md. The structured data behind the landscapes is the YAML registry in the GitHub repository.
+
+## Landscapes
+
+- [Ecosystem landscape](https://beau-finopsorg.github.io/focus-ecosystem/focus-landscape.html): Data generators, hybrid tooling, and consumer tools, with adoption status sourced from focus.finops.org.
+- [Readiness landscape](https://beau-finopsorg.github.io/focus-ecosystem/FOCUS-Readiness-Landscape.html): The data generator landscape, shaded by official certification, Supported status, and community readings of public documentation.
+
+## Data
+
+- [YAML registry](https://raw.githubusercontent.com/beau-finopsorg/focus-ecosystem/main/registry/focus-ecosystem.yaml): The machine-readable index of specification resources, tools, and programs.
+
+## Optional
+
+- [Source repository](https://github.com/beau-finopsorg/focus-ecosystem): Registry, sync scripts, and issue tracker.
+- [FOCUS community sites](https://beau-finopsorg.github.io/llms.txt): Explainers, tools, and gap analyses from the same project.
