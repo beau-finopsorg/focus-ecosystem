@@ -549,7 +549,7 @@ entries:
     category: "adoption"
     kind: "site"
     url: "https://beau-finopsorg.github.io/focus-ecosystem/"
-    description: "Unofficial community landscape pages: the FOCUS ecosystem landscape (adoption data retrieved 2026-09-08) and the data generator readiness landscape. Ratings are not certification results."
+    description: "Unofficial community landscape pages: the FOCUS ecosystem landscape (adoption data retrieved 2026-12-13) and the data generator readiness landscape. Ratings are not certification results."
     owner: "Beau Nelford (community)"
     status: "active"
     verified: "2026-11-20"
