@@ -151,8 +151,8 @@ Who produces and consumes FOCUS, and how to start.
 | [FinOps Practitioners Adopting FOCUS](https://focus.finops.org/adoption/finops-practitioners/) | doc | Practitioner success stories. | 🟢 2026-12-09 |
 | [SaaS Vendors Adopting FOCUS](https://focus.finops.org/adoption/saas-vendors/) | doc | SaaS vendor adoption. | 🔴 2025-12-05 |
 | [FinOps Foundation FOCUS topic page](https://www.finops.org/topic/focus/) | site | FOCUS content on finops.org. | 🟢 2026-12-08 |
-| [focus-gap-analyses](https://github.com/beau-finopsorg/focus-gap-analyses) | repo | Unofficial community gap analyses of 98 data generators, based on public documentation only. Ratings are not certification results. | 🟢 2026-11-21 |
-| [focus-gap-analyses (pages)](https://beau-finopsorg.github.io/focus-gap-analyses/) | site | Readiness scorecard, by-company index, and HTML copies of the 98 unofficial community gap analyses. | ⚪ Not dated |
+| [focus-gap-analyses](https://github.com/beau-finopsorg/focus-gap-analyses) | repo | Unofficial community gap analyses of 99 data generators, based on public documentation only. Ratings are not certification results. | 🟢 2026-11-21 |
+| [focus-gap-analyses (pages)](https://beau-finopsorg.github.io/focus-gap-analyses/) | site | Readiness scorecard, by-company index, and HTML copies of the 99 unofficial community gap analyses. | ⚪ Not dated |
 | [focus-ecosystem (pages)](https://beau-finopsorg.github.io/focus-ecosystem/) | site | Unofficial community landscape pages: the FOCUS ecosystem landscape (adoption data retrieved 2026-12-13) and the data generator readiness landscape. Ratings are not certification results. | ⚪ Not dated |
 
 ### Community
