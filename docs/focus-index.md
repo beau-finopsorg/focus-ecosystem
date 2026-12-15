@@ -8,7 +8,7 @@ description: "Every specification resource, tool, program, and data generator ar
 
 _Generated from registry/focus-ecosystem.yaml. Unofficial community index._
 
-Latest spec release: **v1.5**. Registry last verified: **2026-12-11**. Links last checked: **2026-12-14**.
+Latest spec release: **v1.5**. Registry last verified: **2026-12-11**. Links last checked: **2026-12-15**.
 
 ## Start here
 
@@ -179,7 +179,7 @@ Providers listed in the [FOCUS provider directory](https://focus.finops.org/docs
 | Redis | [Link](https://redis.io/docs/latest/operate/rc/api/examples/generate-cost-report/) | 🟢 2026-09-25 |
 | Snowflake | [Link](https://docs.snowflake.com/en/sql-reference/billing/focus_cost_usage_v1_3) | ⚪ Not dated |
 | STACKIT | [Link](https://docs.stackit.cloud/platform/cost-and-billing/focus/) | 🟢 2026-12-11\* |
-| Tencent Cloud | [Link](https://intl.cloud.tencent.com/document/product/555/67495) | 🟢 2026-12-11\* |
+| Tencent Cloud | [Link](https://intl.cloud.tencent.com/document/product/555/67495) | 🟢 2026-12-15\* |
 | Vercel | [Link](https://vercel.com/docs/rest-api/billing/list-focus-billing-charges) | 🟢 2026-12-03 |
 
 ## GitHub organizations
